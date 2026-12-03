@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrans Express - Viajes y Seguimiento</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="animacion-entrada">LOGITRANS EXPRESS</h1>
+        <p>Control Operativo y Seguimiento de Viajes — <span id="info-usuario"></span></p>
+    </header>
+
+    <nav>
+        <ul class="menu-flex">
+            <li><a href="conductores.html">Conductores</a></li>
+            <li><a href="vehiculos.html">Vehículos</a></li>
+            <li><a href="rutas.html">Rutas</a></li>
+            <li><a href="programacion.html">Programación</a></li>
+            <li><a href="viajes.html">Viajes y Seguimiento</a></li>
+            <li><a href="#" id="btn-logout">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <h2>Control Operativo de Viajes</h2>
+        </div>
+
+        <div id="mensajes"></div>
+
+        <h3 style="margin-bottom: 12px;">Viajes Programados</h3>
+        <table class="tabla" style="margin-bottom: 28px;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Conductor</th>
+                    <th>Vehículo</th>
+                    <th>Ruta</th>
+                    <th>Salida</th>
+                    <th>Estado</th>
+                    <th>Acciones Operativas</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-viajes">
+                <tr>
+                    <td colspan="7">Cargando viajes...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="panel-novedad" class="formulario" style="margin-bottom: 28px; display: none;">
+            <h3 id="titulo-novedad" style="margin-bottom: 14px;">Registrar Novedad / Actualizar Estado</h3>
+            <form id="form-novedad">
+                <input type="hidden" id="novedad-programacion-id">
+
+                <div class="campo">
+                    <label for="novedad-estado">Estado del Viaje</label>
+                    <select id="novedad-estado" required>
+                        <option value="programado">Programado</option>
+                        <option value="en_transito">En tránsito</option>
+                        <option value="retrasado">Retrasado</option>
+                        <option value="finalizado">Finalizado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="novedad-fecha">Fecha</label>
+                    <input type="date" id="novedad-fecha" required>
+                </div>
+
+                <div class="campo">
+                    <label for="novedad-hora">Hora</label>
+                    <input type="time" id="novedad-hora" step="1" required>
+                </div>
+
+                <div class="campo">
+                    <label for="novedad-texto">Novedad (Retraso, Incidente, Observación o Cambio Operativo)</label>
+                    <textarea id="novedad-texto" rows="3" required placeholder="Describa la novedad..."></textarea>
+                </div>
+
+                <div class="formulario__botones">
+                    <button type="submit" class="btn btn--primario">Guardar Novedad</button>
+                    <button type="button" class="btn" id="btn-cerrar-novedad">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="panel-seguimiento" style="display: none;">
+            <div class="encabezado-pagina">
+                <h3 id="titulo-seguimiento">Historial de Seguimiento</h3>
+                <span id="estado-actual-seguimiento"></span>
+            </div>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th>Novedad</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-seguimiento"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>LogiTrans Express - Control de Rutas y Transporte de Carga</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/viajes.js"></script>
+</body>
+
+</html>

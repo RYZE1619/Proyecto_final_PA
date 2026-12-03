@@ -467,6 +467,16 @@ main.contenedor {
     color: var(--texto-oscuro);
 }
 
+.insignia--advertencia {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.insignia--info {
+    background: #E0E7FF;
+    color: #3730A3;
+}
+
 @media (max-width: 800px) {
     .columnas {
         grid-template-columns: 1fr;

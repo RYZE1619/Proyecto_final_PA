@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrans Express - Programación de Viajes</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="animacion-entrada">LOGITRANS EXPRESS</h1>
+        <p>Programación de Viajes — <span id="info-usuario"></span></p>
+    </header>
+
+    <nav>
+        <ul class="menu-flex">
+            <li><a href="conductores.html">Conductores</a></li>
+            <li><a href="vehiculos.html">Vehículos</a></li>
+            <li><a href="rutas.html">Rutas</a></li>
+            <li><a href="programacion.html">Programación</a></li>
+            <li><a href="viajes.html">Viajes y Seguimiento</a></li>
+            <li><a href="#" id="btn-logout">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <h2>Programación de Viajes</h2>
+        </div>
+
+        <div id="mensajes"></div>
+
+        <form id="form-programacion" class="formulario" style="margin-bottom: 24px;">
+            <input type="hidden" id="programacion-id">
+            <h3 id="titulo-form" style="margin-bottom: 14px;">Programar Viaje</h3>
+
+            <div class="campo">
+                <label for="conductor_id">Conductor</label>
+                <select id="conductor_id" required>
+                    <option value="">Seleccione un conductor...</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="vehiculo_id">Vehículo</label>
+                <select id="vehiculo_id" required>
+                    <option value="">Seleccione un vehículo...</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="ruta_id">Ruta</label>
+                <select id="ruta_id" required>
+                    <option value="">Seleccione una ruta...</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="fecha_salida">Fecha de Salida</label>
+                <input type="date" id="fecha_salida" required>
+            </div>
+
+            <div class="campo">
+                <label for="hora_salida">Hora de Salida</label>
+                <input type="time" id="hora_salida" step="1" required>
+            </div>
+
+            <div class="campo">
+                <label for="fecha_estimada_llegada">Fecha Estimada de Llegada</label>
+                <input type="date" id="fecha_estimada_llegada" required>
+            </div>
+
+            <div class="campo">
+                <label for="observaciones">Observaciones</label>
+                <textarea id="observaciones" rows="3" placeholder="Ej: Carga de alimentos"></textarea>
+            </div>
+
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--primario" id="btn-guardar">Programar Viaje</button>
+                <button type="button" class="btn" id="btn-cancelar" style="display: none;">Cancelar Reprogramación</button>
+            </div>
+        </form>
+
+        <div class="formulario" style="max-width: 100%; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 12px;">Consultar Programación</h3>
+            <form id="form-filtros" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                    <label for="filtro-conductor">Conductor</label>
+                    <select id="filtro-conductor">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                    <label for="filtro-vehiculo">Vehículo</label>
+                    <select id="filtro-vehiculo">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 140px;">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado">
+                        <option value="">Todos</option>
+                        <option value="programado">Programado</option>
+                        <option value="en_transito">En tránsito</option>
+                        <option value="retrasado">Retrasado</option>
+                        <option value="finalizado">Finalizado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 140px;">
+                    <label for="filtro-fecha">Fecha de Salida</label>
+                    <input type="date" id="filtro-fecha">
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="submit" class="btn btn--primario">Buscar</button>
+                    <button type="button" class="btn" id="btn-limpiar">Limpiar</button>
+                </div>
+            </form>
+        </div>
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Conductor</th>
+                    <th>Vehículo</th>
+                    <th>Ruta</th>
+                    <th>Salida</th>
+                    <th>Llegada Est.</th>
+                    <th>Observaciones</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-programaciones">
+                <tr>
+                    <td colspan="9">Cargando programaciones...</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>LogiTrans Express - Control de Rutas y Transporte de Carga</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/programacion.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrans Express - Conductores</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="animacion-entrada">LOGITRANS EXPRESS</h1>
+        <p>Gestión de Conductores — <span id="info-usuario"></span></p>
+    </header>
+
+    <nav>
+        <ul class="menu-flex">
+            <li><a href="conductores.html">Conductores</a></li>
+            <li><a href="vehiculos.html">Vehículos</a></li>
+            <li><a href="rutas.html">Rutas</a></li>
+            <li><a href="programacion.html">Programación</a></li>
+            <li><a href="viajes.html">Viajes y Seguimiento</a></li>
+            <li><a href="#" id="btn-logout">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <h2>Gestión de Conductores</h2>
+        </div>
+
+        <div id="mensajes"></div>
+
+        <form id="form-conductor" class="formulario" style="margin-bottom: 24px;">
+            <input type="hidden" id="conductor-id">
+            <h3 id="titulo-form" style="margin-bottom: 14px;">Registrar Conductor</h3>
+
+            <div class="campo">
+                <label for="nombres">Nombres</label>
+                <input type="text" id="nombres" required>
+            </div>
+
+            <div class="campo">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" required>
+            </div>
+
+            <div class="campo">
+                <label for="documento">Documento de Identificación</label>
+                <input type="text" id="documento" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input type="text" id="telefono" required>
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" required>
+            </div>
+
+            <div class="campo">
+                <label for="numero_licencia">Número de Licencia</label>
+                <input type="text" id="numero_licencia" required>
+            </div>
+
+            <div class="campo">
+                <label for="categoria_licencia">Categoría de Licencia</label>
+                <input type="text" id="categoria_licencia" placeholder="Ej: C2, C3" required>
+            </div>
+
+            <div class="campo">
+                <label for="fecha_vencimiento_licencia">Fecha de Vencimiento de Licencia</label>
+                <input type="date" id="fecha_vencimiento_licencia" required>
+            </div>
+
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado">
+                    <option value="disponible">Disponible</option>
+                    <option value="en_ruta">En ruta</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+            </div>
+
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--primario" id="btn-guardar">Guardar Conductor</button>
+                <button type="button" class="btn" id="btn-cancelar" style="display: none;">Cancelar Edición</button>
+            </div>
+        </form>
+
+        <div class="formulario" style="max-width: 100%; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 12px;">Consultar Conductores</h3>
+            <form id="form-filtros" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 160px;">
+                    <label for="filtro-documento">Documento</label>
+                    <input type="text" id="filtro-documento" placeholder="Buscar por documento">
+                </div>
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 160px;">
+                    <label for="filtro-licencia">Licencia</label>
+                    <input type="text" id="filtro-licencia" placeholder="Buscar por licencia">
+                </div>
+                <div class="campo" style="margin-bottom: 0; flex: 1; min-width: 160px;">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado">
+                        <option value="">Todos</option>
+                        <option value="disponible">Disponible</option>
+                        <option value="en_ruta">En ruta</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="submit" class="btn btn--primario">Buscar</button>
+                    <button type="button" class="btn" id="btn-limpiar">Limpiar</button>
+                </div>
+            </form>
+        </div>
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Documento</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Licencia</th>
+                    <th>Vencimiento</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-conductores">
+                <tr>
+                    <td colspan="9">Cargando conductores...</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>LogiTrans Express - Control de Rutas y Transporte de Carga</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/conductores.js"></script>
+</body>
+
+</html>

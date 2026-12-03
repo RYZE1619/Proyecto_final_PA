@@ -1,8 +1,8 @@
-# LogiTrans Express — Sistema Web de Control de Rutas y Transporte de Carga
+# LogiTrans Express — Sistema de Control de Rutas y Transporte de Carga
 
-Plataforma distribuida basada en arquitectura de microservicios para la gestión de conductores, vehículos, rutas, programación de viajes y seguimiento operativo.
+Arquitectura de microservicios para la gestión de conductores, vehículos, rutas, programación de viajes y seguimiento operativo.
 
-## Tecnologías
+## Herramientas
 
 - **Frontend:** HTML5, CSS3, JavaScript Vanilla (`fetch`)
 - **Backend:** PHP 8+, Slim Framework 4, Eloquent ORM, Composer
@@ -10,29 +10,29 @@ Plataforma distribuida basada en arquitectura de microservicios para la gestión
 
 ## Estructura del Proyecto
 
-```text
+```Carpetas de proyecto sistemas de control de rutas
 Proyecto_final_PA/
 ├── database/
-│   ├── ms_auth.sql
-│   ├── ms_conductores.sql
-│   ├── ms_vehiculos.sql
-│   ├── ms_rutas.sql
-│   └── ms_viajes.sql
+│           ├── ms_auth.sql
+│           ├── ms_conductores.sql
+│           ├── ms_vehiculos.sql
+│           ├── ms_rutas.sql
+│           └── ms_viajes.sql
 ├── back/
-│   ├── ms-auth/
-│   ├── ms-conductores/
-│   ├── ms-vehiculos/
-│   ├── ms-rutas/
-│   └── ms-viajes/
+│           ├── ms-auth
+│           ├── ms-conductores
+│           ├── ms-vehiculos
+│           ├── ms-rutas
+│           └── ms-viajes
 └── front/
-    ├── css/
-    ├── js/
-    ├── index.html
-    ├── conductores.html
-    ├── vehiculos.html
-    ├── rutas.html
-    ├── programacion.html
-    └── viajes.html
+            ├── css
+            ├── js
+            ├── index.html
+            ├── conductores.html
+            ├── vehiculos.html
+            ├── rutas.html
+            ├── programacion.html
+            └── viajes.html
 ```
 
 ## Ejecución Local
@@ -42,15 +42,13 @@ Proyecto_final_PA/
    ```bash
    composer install
    ```
-3. Iniciar los microservicios desde la carpeta `public/` de cada uno:
-   - `ms-auth`: `php -S localhost:8001 -t back/ms-auth/public`
-   - `ms-conductores`: `php -S localhost:8002 -t back/ms-conductores/public`
-   - `ms-vehiculos`: `php -S localhost:8003 -t back/ms-vehiculos/public`
-   - `ms-rutas`: `php -S localhost:8004 -t back/ms-rutas/public`
-   - `ms-viajes`: `php -S localhost:8005 -t back/ms-viajes/public`
-4. Abrir `front/index.html` mediante un servidor web local (por ejemplo Apache de XAMPP).
-
----
+3. Iniciar los microservicios desde la carpeta `public` de cada uno:
+   - `ms-auth`: `php -S localhost:8001 -t public`
+   - `ms-conductores`: `php -S localhost:8002 -t public`
+   - `ms-vehiculos`: `php -S localhost:8003 -t public`
+   - `ms-rutas`: `php -S localhost:8004 -t public`
+   - `ms-viajes`: `php -S localhost:8005 -t public`
+4. Abrir `front/index.html` mediante un servidor web local
 
 ## Documentación de Endpoints
 

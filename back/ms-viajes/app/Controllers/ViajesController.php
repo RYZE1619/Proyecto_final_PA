@@ -75,17 +75,7 @@ class ViajesController
         $programacion = $this->obtenerProgramacion($programacionId);
 
         $estado = (string) ($data['estado'] ?? '');
-        if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
-            throw new Exception('Estado de viaje no válido', 400);
-        }
-
-        if ($programacion->estado === 'cancelado' && $estado === 'en_transito') {
-            throw new Exception('No se puede iniciar un viaje cancelado', 400);
-        }
-
-        if ($estado === 'finalizado' && !in_array($programacion->estado, ['en_transito', 'retrasado'], true)) {
-            throw new Exception('No se puede finalizar un viaje que no ha sido iniciado', 400);
-        }
+        $this->validarTransicionEstado($programacion->estado, $estado);
 
         $this->actualizarEstadoProgramacion($programacionId, $estado);
 
@@ -102,15 +92,27 @@ class ViajesController
         }
 
         $estado = $data['estado'] ?? $programacion->estado;
-        if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
-            throw new Exception('Estado de viaje no válido', 400);
-        }
-
         if ($estado !== $programacion->estado) {
+            $this->validarTransicionEstado($programacion->estado, $estado);
             $this->actualizarEstadoProgramacion($programacionId, $estado);
         }
 
         return $this->crearRegistro($programacionId, $estado, trim((string) $data['novedad']), $data);
+    }
+
+    private function validarTransicionEstado(string $estadoActual, string $nuevoEstado): void
+    {
+        if (!in_array($nuevoEstado, self::ESTADOS_VALIDOS, true)) {
+            throw new Exception('Estado de viaje no válido', 400);
+        }
+
+        if ($estadoActual === 'cancelado' && $nuevoEstado === 'en_transito') {
+            throw new Exception('No se puede iniciar un viaje cancelado', 400);
+        }
+
+        if ($nuevoEstado === 'finalizado' && !in_array($estadoActual, ['en_transito', 'retrasado'], true)) {
+            throw new Exception('No se puede finalizar un viaje que no ha sido iniciado', 400);
+        }
     }
 
     public function finalizarViaje(int $programacionId, array $data = []): SeguimientoViaje

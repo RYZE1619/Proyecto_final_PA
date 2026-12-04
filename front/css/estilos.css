@@ -316,7 +316,7 @@ main.contenedor {
     margin-top: 10px;
 }
 
-/* ---------- Avisos ---------- */
+/* ---------- Alestas del sistema ---------- */
 
 .alerta {
     margin-bottom: 18px;
@@ -328,20 +328,23 @@ main.contenedor {
 
 .alerta--ok {
     background: #E8F8EE;
-    border-color: #9AE6B4;
+    border-color: black;
     color: #1E6B3B;
+    text-align: center;
 }
 
 .alerta--error {
     background: #FEECEE;
-    border-color: #F8B4BC;
+    border-color: black;
     color: #9B2230;
+    text-align: center;
 }
 
 .campo__ayuda {
     font-weight: 400;
     color: var(--texto-medio);
     font-size: 0.85rem;
+    text-align: center;
 }
 
 /* ---------- Retrospectiva ---------- */

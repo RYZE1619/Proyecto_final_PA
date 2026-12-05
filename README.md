@@ -57,7 +57,6 @@ Proyecto_final_PA/
 ### 1. `ms-auth` (`http://localhost:8001`)
 
 | Método | Ruta | Descripción | Body / Headers |
-| :--- | :--- | :--- | :--- |
 | `POST` | `/login` | Inicio de sesión con usuario o correo | `{ "usuario": "admin", "contrasena": "admin123" }` |
 | `POST` | `/logout` | Cierre de sesión e invalidación de token | Header `Authorization: Bearer <token>` |
 | `GET` | `/validar-sesion` | Verifica si el token y la sesión están activos | Header `Authorization: Bearer <token>` |
@@ -65,7 +64,6 @@ Proyecto_final_PA/
 ### 2. `ms-conductores` (`http://localhost:8002`)
 
 | Método | Ruta | Descripción | Parámetros / Body |
-| :--- | :--- | :--- | :--- |
 | `GET` | `/conductores` | Listar o buscar conductores | Query opcional: `?documento=`, `?numero_licencia=`, `?estado=` |
 | `GET` | `/conductores/{id}` | Obtener conductor por ID | Parámetro `id` |
 | `POST` | `/conductores` | Registrar conductor (valida duplicados y vigencia de licencia) | `{ "nombres", "apellidos", "documento", "telefono", "correo", "numero_licencia", "categoria_licencia", "fecha_vencimiento_licencia", "estado" }` |
@@ -75,7 +73,6 @@ Proyecto_final_PA/
 ### 3. `ms-vehiculos` (`http://localhost:8003`)
 
 | Método | Ruta | Descripción | Parámetros / Body |
-| :--- | :--- | :--- | :--- |
 | `GET` | `/vehiculos` | Listar o buscar vehículos | Query opcional: `?placa=`, `?estado=`, `?tipo_vehiculo=` |
 | `GET` | `/vehiculos/{id}` | Obtener vehículo por ID | Parámetro `id` |
 | `POST` | `/vehiculos` | Registrar vehículo (valida placa única y capacidad > 0) | `{ "placa", "tipo_vehiculo", "capacidad_carga", "modelo", "marca", "estado" }` |
@@ -85,15 +82,14 @@ Proyecto_final_PA/
 
 #### Rutas
 | Método | Ruta | Descripción | Parámetros / Body |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/rutas` | Listar o buscar rutas por ciudad | Query opcional: `?ciudad=`, `?ciudad_origen=`, `?ciudad_destino=` |
+| `GET` | `/rutas` | Listar o buscar rutas por ciudad | Query opcional: `?ciudad=`, `?ciudad_origen=`, `ciudad_destino=` |
 | `GET` | `/rutas/{id}` | Obtener detalle y tiempo estimado de una ruta | Parámetro `id` |
 | `POST` | `/rutas` | Crear ruta (valida ruta única y distancia > 0) | `{ "ciudad_origen", "ciudad_destino", "distancia", "tiempo_estimado", "observaciones" }` |
 | `PUT` | `/rutas/{id}` | Editar distancia, tiempo estimado u observaciones | `{ "distancia", "tiempo_estimado", "observaciones" }` |
 
 #### Programación de Viajes
+
 | Método | Ruta | Descripción | Parámetros / Body |
-| :--- | :--- | :--- | :--- |
 | `GET` | `/programaciones` | Listar o buscar programaciones | Query opcional: `?conductor_id=`, `?vehiculo_id=`, `?estado=`, `?fecha_salida=` |
 | `GET` | `/programaciones/{id}` | Obtener programación por ID | Parámetro `id` |
 | `POST` | `/programaciones` | Programar viaje (valida conductor/vehículo disponible y sin cruces) | `{ "conductor_id", "vehiculo_id", "ruta_id", "fecha_salida", "hora_salida", "fecha_estimada_llegada", "observaciones" }` |
@@ -102,7 +98,6 @@ Proyecto_final_PA/
 ### 5. `ms-viajes` (`http://localhost:8005`)
 
 | Método | Ruta | Descripción | Parámetros / Body |
-| :--- | :--- | :--- | :--- |
 | `GET` | `/seguimientos` | Listar seguimientos | Query opcional: `?programacion_viaje_id=`, `?estado=` |
 | `GET` | `/viajes/{programacion_id}/seguimiento` | Consultar estado actual, historial y novedades de un viaje | Parámetro `programacion_id` |
 | `POST` | `/viajes/{programacion_id}/iniciar` | Iniciar viaje programado (no permite cancelados) | `{ "novedad" }` (opcional) |

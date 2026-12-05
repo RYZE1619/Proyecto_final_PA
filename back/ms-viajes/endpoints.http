@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:8005
+@token = PEGA_AQUI_EL_TOKEN_DEL_LOGIN
+
+### 1. Consultar seguimiento e historial de un viaje (programacion_viaje_id = 1)
+GET {{baseUrl}}/seguimientos/1
+Authorization: Bearer {{token}}
+
+### 2. Iniciar viaje programado (programacion_viaje_id = 1)
+POST {{baseUrl}}/viajes/1/iniciar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "novedad": "Vehiculo inicia recorrido sin novedad"
+}
+
+### 3. Registrar novedad / retraso / incidente en viaje
+POST {{baseUrl}}/viajes/1/novedad
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "estado": "retrasado",
+    "novedad": "Retraso de 45 minutos por derrumbe en la via"
+}
+
+### 4. Actualizar estado del viaje (programado | en_transito | retrasado | finalizado | cancelado)
+PUT {{baseUrl}}/viajes/1/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "estado": "en_transito",
+    "novedad": "Via habilitada, continua recorrido"
+}
+
+### 5. Finalizar viaje
+POST {{baseUrl}}/viajes/1/finalizar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "novedad": "Entrega completada en destino final"
+}

@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:8003
+@token = PEGA_AQUI_EL_TOKEN_DEL_LOGIN
+
+### 1. Listar todos los vehículos
+GET {{baseUrl}}/vehiculos
+Authorization: Bearer {{token}}
+
+### 2. Consultar vehículos filtrados (placa, estado o tipo)
+GET {{baseUrl}}/vehiculos?estado=disponible&tipo_vehiculo=Camion
+Authorization: Bearer {{token}}
+
+### 3. Buscar vehículo por placa
+GET {{baseUrl}}/vehiculos?placa=ABC123
+Authorization: Bearer {{token}}
+
+### 4. Crear vehículo
+POST {{baseUrl}}/vehiculos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "placa": "DEF456",
+    "tipo_vehiculo": "Tractomula",
+    "capacidad_carga": 12000,
+    "modelo": "2024",
+    "marca": "Kenworth",
+    "estado": "disponible"
+}
+
+### 5. Editar vehículo (ID = 1)
+PUT {{baseUrl}}/vehiculos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "placa": "ABC123",
+    "tipo_vehiculo": "Camion",
+    "capacidad_carga": 5500,
+    "modelo": "2022",
+    "marca": "Chevrolet",
+    "estado": "disponible"
+}
+
+### 6. Cambiar estado del vehículo (disponible | en_ruta | mantenimiento | inactivo)
+PUT {{baseUrl}}/vehiculos/1/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "estado": "mantenimiento"
+}

@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:8004
+@token = PEGA_AQUI_EL_TOKEN_DEL_LOGIN
+
+### --- GESTIÓN DE RUTAS ---
+
+### 1. Listar todas las rutas
+GET {{baseUrl}}/rutas
+Authorization: Bearer {{token}}
+
+### 2. Buscar rutas por ciudad
+GET {{baseUrl}}/rutas?ciudad=Bogota
+Authorization: Bearer {{token}}
+
+### 3. Crear ruta
+POST {{baseUrl}}/rutas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "ciudad_origen": "Tunja",
+    "ciudad_destino": "Bucaramanga",
+    "distancia": 280,
+    "tiempo_estimado": "6 horas",
+    "observaciones": "Via nacional por Barbosa"
+}
+
+### 4. Editar ruta (ID = 1)
+PUT {{baseUrl}}/rutas/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "distancia": 425,
+    "tiempo_estimado": "8 horas 30 min",
+    "observaciones": "Ruta principal nacional actualizada"
+}
+
+### --- PROGRAMACIÓN DE VIAJES ---
+
+### 5. Listar viajes programados (filtros: conductor_id, vehiculo_id, estado, fecha_salida)
+GET {{baseUrl}}/programaciones
+Authorization: Bearer {{token}}
+
+### 6. Consultar programación por estado o fecha
+GET {{baseUrl}}/programaciones?estado=programado&fecha_salida=2026-06-15
+Authorization: Bearer {{token}}
+
+### 7. Programar un nuevo viaje
+POST {{baseUrl}}/programaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "conductor_id": 2,
+    "vehiculo_id": 2,
+    "ruta_id": 2,
+    "fecha_salida": "2026-06-20",
+    "hora_salida": "07:30:00",
+    "fecha_estimada_llegada": "2026-06-20",
+    "observaciones": "Transporte de insumos"
+}
+
+### 8. Reprogramar viaje (ID = 1)
+PUT {{baseUrl}}/programaciones/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "conductor_id": 1,
+    "vehiculo_id": 1,
+    "fecha_salida": "2026-06-16",
+    "hora_salida": "08:00:00",
+    "fecha_estimada_llegada": "2026-06-16",
+    "observaciones": "Reprogramado por clima"
+}

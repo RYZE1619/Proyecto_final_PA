@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:8002
+@token = PEGA_AQUI_EL_TOKEN_DEL_LOGIN
+
+### 1. Listar todos los conductores
+GET {{baseUrl}}/conductores
+Authorization: Bearer {{token}}
+
+### 2. Consultar conductores con filtros (documento, licencia o estado)
+GET {{baseUrl}}/conductores?estado=disponible
+Authorization: Bearer {{token}}
+
+### 3. Buscar conductor por documento
+GET {{baseUrl}}/conductores?documento=1000123456
+Authorization: Bearer {{token}}
+
+### 4. Crear conductor
+POST {{baseUrl}}/conductores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombres": "Juan",
+    "apellidos": "Perez",
+    "documento": "1000999888",
+    "telefono": "3009876543",
+    "correo": "juan@logitrans.com",
+    "numero_licencia": "LIC-2005",
+    "categoria_licencia": "C2",
+    "fecha_vencimiento_licencia": "2028-10-20"
+}
+
+### 5. Editar conductor (ID = 1)
+PUT {{baseUrl}}/conductores/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombres": "Carlos",
+    "apellidos": "Ramirez",
+    "documento": "1000123456",
+    "telefono": "3001112233",
+    "correo": "carlos@logitrans.com",
+    "numero_licencia": "LIC-1001",
+    "categoria_licencia": "C3",
+    "fecha_vencimiento_licencia": "2027-05-10",
+    "estado": "disponible"
+}
+
+### 6. Cambiar estado del conductor (disponible | en_ruta | inactivo)
+PUT {{baseUrl}}/conductores/1/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "estado": "en_ruta"
+}

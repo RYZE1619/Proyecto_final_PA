@@ -1,0 +1,19 @@
+@baseUrl = http://localhost:8001
+@token = PEGA_AQUI_EL_TOKEN_DEL_LOGIN
+
+### 1. Iniciar sesión (Login con usuario o correo)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "admin123"
+}
+
+### 2. Validar sesión activa
+GET {{baseUrl}}/validar
+Authorization: Bearer {{token}}
+
+### 3. Cerrar sesión (Logout)
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}

@@ -29,11 +29,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             guardarSesion(res.token, res.usuario);
-            mostrarMensaje('mensajes', 'Inicio de sesión exitoso. Redirigiendo...', 'ok');
+
+            document.getElementById('mensajes').innerHTML = '';
+            document.getElementById('pantalla-carga').classList.add('pantalla-carga--visible');
 
             setTimeout(() => {
                 window.location.href = 'conductores.html';
-            }, 500);
+            }, 1000);
         } catch (error) {
             mostrarMensaje('mensajes', error.message, 'error');
         }
